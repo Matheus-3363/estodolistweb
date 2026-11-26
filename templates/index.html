@@ -1,16 +1,65 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-    <title>EsToDoList</title>
-</head>
-<body>
-    <h1>Página Inicial - EsToDoList</h1>
-    <h2>Olá, Patrão!</h2>
-    <a href="/logout"><button>Sair</button></a>
-    
-    
-</body>
-</html>
+{% extends "base.html" %}
+{% block title %}Início | EsToDoList{% endblock %}
+
+{% block content %}
+    <main class="max-w-5xl mx-auto px-4 py-6 text-white">
+        <div class="flex items-center justify-between mb-4">
+            <h2 class="text-2x1 font-bold ">Minhas Tarefas</h2>
+            <a href="/adicionar"
+                class="px-4 py-3 rounded-lg bg-purple-600 text-white
+                    font-semibold hover:bg-purple-700">
+                Nova Tarefa
+                </a>  
+            </div> 
+            
+        </div>
+        <ul class="space-y-3">
+            {% for tarefa in tarefas %}
+                <li class="bg-slate-800 rounded-xl shadow p-4 flex flex-col gap 3 sm:flex-row sm:items-center sm:justify-between">
+                    <div class="spae-y-2 sm:flex-1">
+                        {# trocaremos o span em breve #}
+                        <span class="block font-medium 
+                            {% if tarefa.status == "Concluida" %}
+                            line-through text-slate-400
+                            {% endif %}">
+                            {{ tarefa.nome_tarefa }}
+                        </span>
+                        {% if tarefa.descricao %}
+                            <p class="text-sm text-slate-400">{{ tarefa.descricao }}</p>
+                            {% endif %}
+                        <div class="flex flex-wrap items-center gap-2 text-sm">
+                            <span class="px-2 py-1 rounded-full bg-slate-900/50 text-purple-300">
+                                {{ tarefa.categoria }}
+                            </span>
+                            <span class="text-slate-400">
+                                {{ tarefa.data_prazo.strftime("%d/%m/%Y") }}
+                            </span>
+                            <span class="px-2 py-1 rounded-full
+                                {% if tarefa.prioridade == "ALTA" %}bg-red-900/40 text-red-300
+                                {% elif tarefa.prioridade == "MEDIA" %}bg-amber-900/40 text-amber-300
+                                {% else %}bg-green-900/40 text-green-300
+                                {% endif %}">
+                                Prioridade:
+                                {% if tarefa.prioridade == "ALTA" %}Alta
+                                {% elif tarefa.prioridade == "MEDIA" %}Média
+                                {% else %}Baixa{% endif %}
+                            </span>
+                            <span class="px-2 py-1 rounded-full
+                                {% if tarefa.status == "Concluida" %}
+                                bg-purple-900/50 text-purple-300
+                                {% elif tarefa.status == "Não realizada" %}
+                                borer border-red-300 text-red-700
+                                {% else %}
+                                bg-slate-700 text-slate-200
+                                {% endif %}">
+                                {{ tarefa.status }}
+                            </span>
+                        </div>
+                    </div>
+                {# botões aqui #}
+                </li>
+            {% endfor %}
+        </ul>
+        {# contador aqui #}
+    </main>
+{% endblock %}

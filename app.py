@@ -1,11 +1,28 @@
-from flask import Flask, render_template, request, session, redirect
+from flask import Flask, render_template, request, session, redirect, flash
 
+from database import consultar_tarefas, inserir_tarefa
+
+CATEGORIAS = ["Escola", "Trabalho", "Projetos", "Pessoal", "Saúde", "Outros"]
+    
 app = Flask(__name__)
-app.secret_key = "joaopaulo"
+app.secret_key = "library"
 
 # Dados de acesso do ADMIN
-ADMIN_EMAIL = "jplepinsk@gmail.com"
+ADMIN_EMAIL = "teste@teste"
 ADMIN_SENHA = "123456"
+
+def validar_tarefa(nome, descricao, categoria, prazo, prioridade):
+    erros = []
+    if len(nome) < 5 or len(nome) > 30 or nome.isdigit():
+        erros.append("Nome: de 5 a 30 carácteres, são só números.")
+    if len(descricao) > 100:
+        erros.append("Descrição: no máximo 100 carácteres.")
+    if len(categoria) < 5 or len(categoria) > 30 or categoria.isdigit():
+        erros.append("Categoria: de 5 a 30 carácteres, são só números.")
+    if prioridade not in ("ALTA", "MEDIA", "BAIXA"):
+        erros.append("Prioridade inválida.")
+    try:
+        data = data.fromiso
 
 @app.route("/") # HomePage- Página Inicial
 def home():
@@ -13,7 +30,8 @@ def home():
         return redirect("/login")
 
     # Usuário logado
-    return render_template("index.html")
+    tarefas = consultar_tarefas()
+    return render_template("index.html", tarefas=tarefas)
 
 # -----------------------------------------
 # Rota de Login
@@ -42,17 +60,34 @@ def logout():
     session.clear() # Apaga a lista sessão
     return redirect("/login")
 
+#---------------------------------------
+# Rota adicionar
+@app.route("/adicionar", methods=["GET","POST"]) 
+def adicionar():
+    if request.method == "GET":
+        return render_template("formulario.html", categorias=CATEGORIAS, dados={}, erros=[])
+
+    # POST: ler o que veio do formulário
+    nome_tarefa = request.form.get("nome_tarefa","").strip()
+    descricao = request.form.get("descricao","").strip()
+    categoria = request.form.get("categoria","").strip()
+    data_prazo = request.form.get("data_prazo","")
+    prioridade = request.form.get("prioridade","")
+
+    # Validar os campos aqui
+
+    if inserir_tarefa(nome_tarefa, descricao, categoria, data_prazo, prioridade):
+        flash("Tarefa adicionada com sucesso!")
+    else:
+        flash("Não foi possivel salvar. Confira a conexão com o banco.")
+    return redirect("/")
+
+
 # --------------------------------------
 # Tratamento de erro - Código 404
 @app.errorhandler(404)
 def not_found(erro):
     return render_template("erro404.html")
-
-
-
-
-
-
 
 
 if __name__ == "__main__":
