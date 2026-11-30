@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+    <form action="/excluir/{{ tarefa.idtarefa }}" method="post" class="max-w-sm mx-auto mt-10 bg-white rounded-xl shadow p-6 space-y-4">
+        <h2 class="text-x1 font-bold text-black">Excluir esta tarefa?</h2>
+        <p class="text-black font-bold">{{ tarefa.nome_tarefa }}</p>
+        <button type="submit" class="w-full bg-red-600 text-white rounded-lg p-3"> Sim, excluir</button>
+        <a href="/" class="block text-center underline bg-green-600 text-white">Cancelar</a>
+    </form>
+    {% endblock %}
