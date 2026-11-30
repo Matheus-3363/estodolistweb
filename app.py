@@ -1,5 +1,5 @@
+from datetime import date
 from flask import Flask, render_template, request, session, redirect, flash
-
 from database import consultar_tarefas, inserir_tarefa
 
 CATEGORIAS = ["Escola", "Trabalho", "Projetos", "Pessoal", "Saúde", "Outros"]
@@ -22,7 +22,12 @@ def validar_tarefa(nome, descricao, categoria, prazo, prioridade):
     if prioridade not in ("ALTA", "MEDIA", "BAIXA"):
         erros.append("Prioridade inválida.")
     try:
-        data = data.fromiso
+        data = date.fromisoformat(prazo)
+        if data < date.today():
+            erros.append("Prazo: a data não pode ser no passado.")
+    except ValueError:
+        erros.append("Prazo: informe uma data válida.")
+    return erros
 
 @app.route("/") # HomePage- Página Inicial
 def home():
@@ -66,6 +71,7 @@ def logout():
 def adicionar():
     if request.method == "GET":
         return render_template("formulario.html", categorias=CATEGORIAS, dados={}, erros=[])
+    
 
     # POST: ler o que veio do formulário
     nome_tarefa = request.form.get("nome_tarefa","").strip()
@@ -74,7 +80,11 @@ def adicionar():
     data_prazo = request.form.get("data_prazo","")
     prioridade = request.form.get("prioridade","")
 
-    # Validar os campos aqui
+
+    erros = validar_tarefa(nome_tarefa, descricao, categoria, data_prazo, prioridade)
+
+    if erros:
+        return render_template("formulario.html", categorias = CATEGORIAS, dados=request.form, erros=erros)
 
     if inserir_tarefa(nome_tarefa, descricao, categoria, data_prazo, prioridade):
         flash("Tarefa adicionada com sucesso!")

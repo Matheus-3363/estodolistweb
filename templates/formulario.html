@@ -40,14 +40,14 @@
                 class="w-full border rounded-lg p-3 focus:ring-2 focus:ring-indigo-400 text-black">
 
             <label for="prioridade" class="block font-medium">Prioridade</label>
-            <select name="Prioridade" id="prioridade" required class="w-full border rounded-lg
-            p-3 bg-white text-black">
-            <option value="ALTA"
-            {% if dados.prioridade == "ALTA"%}selected{% endif %}>Alta</option>
-            <option value="MEDIA"
-            {% if dados.prioridade == "MEDIA"%}selected{% endif %}>Média</option>
-            <option value="BAIXA"
-            {% if dados.prioridade == "BAIXA"%}selected{% endif %}>Baixa</option>
+            <select name="prioridade" id="prioridade" required 
+                class="w-full border rounded-lg p-3 bg-white text-black">
+                <option value="ALTA"
+                    {% if dados.prioridade == "ALTA" %}selected{% endif %}>Alta</option>
+                <option value="MEDIA"
+                    {% if dados.prioridade == "MEDIA" %}selected{% endif %}>Média</option>
+                <option value="BAIXA"
+                    {% if dados.prioridade == "BAIXA" %}selected{% endif %}>Baixa</option>
             </select>
 
             <div class="flex gap-2">
