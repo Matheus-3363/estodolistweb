@@ -15,11 +15,11 @@
         </div>
         <ul class="space-y-3">
             {% for tarefa in tarefas %}
-                <li class="bg-slate-800 rounded-xl shadow p-4 flex flex-col gap 3 sm:flex-row sm:items-center sm:justify-between">
-                    <div class="spae-y-2 sm:flex-1">
+                <li class="bg-slate-800 rounded-xl shadow p-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                    <div class="space-y-2 sm:flex-1">
                         {# trocaremos o span em breve #}
                         <span class="block font-medium 
-                            {% if tarefa.status == "Concluida" %}
+                            {% if tarefa.status == "Concluída" %}
                             line-through text-slate-400
                             {% endif %}">
                             {{ tarefa.nome_tarefa }}
@@ -45,22 +45,31 @@
                                 {% else %}Baixa{% endif %}
                             </span>
                             <span class="px-2 py-1 rounded-full
-                                {% if tarefa.status == "Concluida" %}
-                                bg-purple-900/50 text-purple-300
+                                {% if tarefa.status == "Concluída" %}
+                                    bg-purple-900/50 text-purple-300
                                 {% elif tarefa.status == "Não realizada" %}
-                                borer border-red-300 text-red-700
+                                     bg-red-900 text-red-300
+                                {% elif tarefa.status == "Pendente" %}
+                                     bg-amber-900 text-amber-300
                                 {% else %}
-                                bg-slate-700 text-slate-200
+                                    bg-slate-700 text-slate-200
                                 {% endif %}">
-                                {{ tarefa.status }}
+                                    {{ tarefa.status }}
                             </span>
                         </div>
                     </div>
-                    <div class="flex gap-2">
+                    <div class="flex flex-wrap sm:flex-nowrap gap-2 shrink-0">
                         {% if tarefa.status != "Concluída" %}
                             <form action="/concluir/{{ tarefa.idtarefa }}" method="post" class="flex-1 sm:flex-none">
                                 <button type="submit" class="w-full px-4 py-3 rounded-lg bg-green-100 text-green-700">
                                 Concluir
+                                </button>
+                            </form>
+                        {% endif %}
+                        {% if tarefa.status == "Concluída" %}
+                            <form action="/reabrir/{{ tarefa.idtarefa }}" method="post" class="flex-1 sm:flex-none">
+                                <button type="submit" class="w-full px-4 py-3 rounded-lg bg-blue-100 text-blue-700">
+                                Reabrir
                                 </button>
                             </form>
                         {% endif %}

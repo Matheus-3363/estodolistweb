@@ -1,7 +1,7 @@
 from datetime import date
 from flask import Flask, render_template, request, session, redirect, flash
 from database import (consultar_tarefas, inserir_tarefa, buscar_tarefa, 
-                      concluir_tarefa, alterar_tarefa, apagar_tarefa)
+                      concluir_tarefa, alterar_tarefa, apagar_tarefa, reabrir_tarefa)
 
 CATEGORIAS = ["Escola", "Trabalho", "Projetos", "Pessoal", "Saúde", "Outros"]
     
@@ -145,6 +145,25 @@ def logout():
     session.clear() # Apaga a lista sessão
     flash("Você saiu do sistema.")
     return redirect("/login")
+
+# ---------------------- 
+# Rota reabrir Tarefa
+@app.route("/reabrir/<int:idtarefa>", methods=["POST"])
+def reabrir(idtarefa):
+    tarefa = buscar_tarefa(idtarefa)
+
+    if tarefa is None:
+        flash("Tarefa não encontrada.")
+    elif tarefa["status"] != "Concluída":
+        flash("Essa tarefa não está concluída.")
+    elif reabrir_tarefa(idtarefa):
+        flash("Tarefa reaberta com sucesso!")
+    else:
+        flash("Não foi possível reabrir a tarefa.")
+
+    return redirect("/")
+
+
 
 @app.before_request
 def proteger_rotas():
