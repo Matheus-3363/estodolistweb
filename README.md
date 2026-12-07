@@ -1,30 +1,10 @@
 README-template.md
 100%
-<!--
-=====================================================================
-TEMPLATE DE README.md - EsToDoList (Projetos de Software I)
-
-COMO USAR:
-1. Salve este arquivo como README.md, na pasta principal do projeto
-   (ao lado do app.py).
-2. Troque tudo que estiver entre \[colchetes] pelas suas informações.
-
-e depois APAGUE todos eles, inclusive este bloco.
-4. Salve, faça o commit e o push. O GitHub mostra o README
-automaticamente na página do repositório.
-
-DICA: o README é o cartão de visitas do seu projeto. Quem abrir o
-repositório (um recrutador, um colega, você daqui a um ano) precisa
-entender o que é, como rodar e o que foi feito, sem perguntar nada.
-===
-
-\-->
 
 # EsToDoList
 
 > Projeto voltado para o regsistro de tarefas
 
-<!-- Depois de tirar os prints (veja a seção "Telas"), você pode colocar o print da lista aqui, logo abaixo do título. -->
 
 **Autor(a):** \[Seu nome completo]
 **Turma:** \[Ex.: Técnico em Desenvolvimento de Sistemas, 2026/2]
@@ -53,8 +33,6 @@ entender o que é, como rodar e o que foi feito, sem perguntar nada.
 * \[ ] \[Outra funcionalidade que você criou, se houver]
 
 ## Telas
-
-
 
 |Login|Lista de tarefas|
 |-|-|
@@ -119,27 +97,43 @@ python app.py
 
 Acesse `http://localhost:5000`. O login de teste está definido no início do `app.py` (`ADMIN\_EMAIL` e `ADMIN\_SENHA`).
 
-<!-- Se o seu projeto tem algum passo a mais (outro arquivo SQL, outra biblioteca, outra porta), acrescente aqui. Teste os passos em uma pasta nova para ter certeza de que funcionam. -->
 
 ## Estrutura do projeto
 
-<!-- Confira se a árvore abaixo é a mesma da sua pasta. Se tiver arquivos a mais ou a menos, ajuste. -->
 
 ```
-EsToDoList/
-├── app.py                 # Rotas do site (o "cérebro")
-├── database.py            # Funções que conversam com o banco (SQL)
-├── scriptbd.sql           # Cria o banco e a tabela
+estodolistweb/
+│
+├── .git/
+├── __pycache__/
+│
+├── docs/
+│   └── prints/
+│       ├── login.png
+│       ├── lista.png
+│       ├── formulario.png
+│       └── reabrir.png
+│
 ├── static/
-│   └── style.css          # Estilos próprios
+│   ├── css/
+│   │   └── style.css
+│   │
+│   ├── img/
+│   │
+│   └── js/
+│
 ├── templates/
-│   ├── base.html          # Molde de todas as páginas
-│   ├── \_mensagens.html    # Mensagens (flash) de aviso
-│   ├── index.html         # Lista de tarefas
-│   ├── formulario.html    # Cadastrar e editar tarefa
-│   ├── confirmar\_exclusao.html
-│   └── login.html
-└── README.md
+│   ├── base.html
+│   ├── login.html
+│   ├── index.html
+│   ├── formulario.html
+│   ├── _mensagens.html
+│   ├── confirmar_exclusao.html
+│   └── erro404.html
+│
+├── app.py
+├── database.py
+└── teste_banco.py
 ```
 
 ## Rotas do sistema
@@ -171,21 +165,21 @@ Tabela `tarefa`:
 
 ## Desafio da Aula 19: reabrir tarefa
 
-<!-- Explique com as SUAS palavras. Duas ou três frases em cada item bastam. Não precisa colar o código. -->
-
-**O problema:** \[Por que o botão Reabrir é útil? O que acontecia antes dele?]
+**O problema:**
+Antes da função `Reabrir_tarefa`, quando você quisesse reabrir a tarefa, era necessário deletar e preencher novamente o formulário, fazendo o usuário gastar tempo.
 
 **Como resolvi:**
 
-* Em `database.py`: \[O que faz a função `reabrir\_tarefa` e qual comando SQL ela usa?]
-* Em `app.py`: \[O que a rota `/reabrir/<id>` confere antes de reabrir? Por que ela aceita só POST?]
-* Em `index.html`: \[Como o botão aparece só nas tarefas concluídas?]
+* Em `database.py`: A função reabrir_tarefa altera o status de uma tarefa concluída para Pendente no banco de dados, utilizando o comando SQL UPDATE para atualizar o registro correspondente ao ID da tarefa.
+* Em `app.py`: A rota verifica se a tarefa existe e se está concluída antes de reabri-la. Ela aceita apenas o método POST porque realiza uma alteração no banco de dados, evitando que essa ação seja executada apenas ao acessar um link pelo navegador.
+*O botão aparece somente quando a condição tarefa.status == "Concluída" é verdadeira. O {% if %} verifica o status da tarefa e, se ela estiver concluída, exibe o botão Reabrir.
 
-**O que aprendi / maior dificuldade:** \[Escreva aqui.]
+**O que aprendi / maior dificuldade:** 
+Minha maior dificuldade foi no inicio, onde não entendia como o Flask e o Jinja funcionavam
 
 ## Limitações conhecidas
 
-<!-- Todo projeto real tem pontos a melhorar. Listar os seus mostra maturidade. Mantenha os dois primeiros e acrescente o que você notou. -->
+Tentar melhorar o Front-End, adição da opção de buscar tarefas, além da opção de conseguir filtrar por matérias
 
 * A chave secreta da sessão, a senha do MySQL e o login de teste ainda estão escritos **dentro do código**. Isso é aceitável só no seu computador. Antes de publicar o sistema na internet, esses segredos vão para variáveis de ambiente (assunto da próxima aula).
 * Existe um único usuário de teste; não há cadastro de usuários.
@@ -199,9 +193,9 @@ Tabela `tarefa`:
 
 ## Autor(a)
 
-**\[Seu nome completo]**
+**Matheus Rodrigues Martins Costa**
 
-* GitHub: [https://github.com/SEU-USUARIO](https://github.com/SEU-USUARIO)
+* GitHub: [(https://github.com/Matheus-3363](https://github.com/Matheus-3363))
 * E-mail: matheus.rmcosta.senai@gmail.com
 
 <!-- Projeto desenvolvido para fins de estudo na disciplina de Projetos de Software I. -->
